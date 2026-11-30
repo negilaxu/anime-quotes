@@ -1,22 +1,28 @@
-const quoteTag = document.querySelector('h1');
-const authorTag = document.querySelector('p');
-const randomTag = document.querySelector('footer img');
-let data = [];
+const quoteTag = document.querySelector('#quote');
+const authorTag = document.querySelector('#author');
+const randomBtn = document.querySelector('#random-img');
+
+let loading = false;
 
 const getQuote = async () => {
-  const response = await fetch('https://api.animechan.io/v1/quotes/random');
-  const jsonData = await response.json();
-  data = [jsonData.data];
+  if (loading) return;
+  loading = true;
 
-  const randomNumber = Math.floor(Math.random() * data.length);
-  const randomQuote = data[randomNumber];
+  try {
+    const response = await fetch('https://api.animechan.io/v1/quotes/random');
+    if (!response.ok) throw new Error(`Request failed: ${response.status}`);
 
-  quoteTag.textContent = randomQuote.content;
-  authorTag.textContent = randomQuote.character.name;
+    const { data } = await response.json();
+    quoteTag.textContent = `\u201C${data.content}\u201D`;
+    authorTag.textContent = `\u2014 ${data.character.name}`;
+  } catch (err) {
+    console.error(err);
+    quoteTag.textContent = 'Could not load a quote. Try again later.';
+    authorTag.textContent = '';
+  } finally {
+    loading = false;
+  }
 };
 
 getQuote();
-
-randomTag.addEventListener('click', () => {
-  getQuote();
-});
+randomBtn.addEventListener('click', getQuote);
