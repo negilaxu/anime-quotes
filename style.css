@@ -23,6 +23,7 @@ body {
     background-image: linear-gradient(180deg, #fff, rgba(255, 255, 255, 0));
     color: #333;
     min-height: 100vh;
+    transition: background-color 1s;
 }
 
 h1 {
@@ -39,21 +40,21 @@ p {
 }
 
 #quote {
-  font-size: clamp(3rem, 6vw, 5.6rem);
-  line-height: 1.15;
+    font-size: clamp(3rem, 6vw, 5.6rem);
+    line-height: 1.15;
 }
 
 #quote.long {
-  font-size: clamp(2.6rem, 5vw, 4.4rem);
+    font-size: clamp(2.6rem, 5vw, 4.4rem);
 }
 
 #quote.very-long {
-  font-size: clamp(2.2rem, 4vw, 3.4rem);
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
 }
 
 #quote.super-long {
-  font-size: clamp(1.8rem, 3vw, 2.6rem);
-  line-height: 1.35;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    line-height: 1.35;
 }
 
 section {
@@ -72,4 +73,8 @@ footer {
     width: 100%;
     text-align: center;
     padding: 3rem;
+
+    img {
+        cursor: pointer;
+    }
 }
