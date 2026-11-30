@@ -11,6 +11,7 @@ const QUOTE_SIZE_CLASSES = [
 const quoteTag = document.querySelector('#quote');
 const authorTag = document.querySelector('#author');
 const randomImg = document.querySelector('footer img');
+const bodyTag = document.querySelector('body');
 
 let isLoading = false;
 
@@ -51,6 +52,7 @@ const updateQuoteSizeClasses = text => {
 const renderQuote = ({ content, character }) => {
   quoteTag.textContent = `\u201C${content}\u201D`;
   authorTag.textContent = `\u2014 ${character.name}`;
+  bodyTag.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 90%)`;
   updateQuoteSizeClasses(content);
 };
 
