@@ -22,7 +22,7 @@ body {
     background-color: #cfffaf;
     background-image: linear-gradient(180deg, #fff, rgba(255, 255, 255, 0));
     color: #333;
-    height: 100vh;
+    min-height: 100vh;
 }
 
 h1 {
@@ -34,6 +34,26 @@ h1 {
 h1,
 p {
     width: 64rem;
+    max-width: calc(100vw - 4rem);
+    overflow-wrap: anywhere;
+}
+
+#quote {
+  font-size: clamp(3rem, 6vw, 5.6rem);
+  line-height: 1.15;
+}
+
+#quote.long {
+  font-size: clamp(2.6rem, 5vw, 4.4rem);
+}
+
+#quote.very-long {
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+}
+
+#quote.super-long {
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  line-height: 1.35;
 }
 
 section {
@@ -41,7 +61,8 @@ section {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    height: 100vh;
+    min-height: 100vh;
+    padding: 3rem 2rem 10rem;
 }
 
 footer {
