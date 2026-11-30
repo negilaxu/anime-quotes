@@ -1,6 +1,6 @@
 # Anime Quotes
 
-A lightweight anime quote viewer that serves a new quote and character attribution each time you use the random button.
+A lightweight anime quote viewer that serves a new quote and character attribution each time you use the random Image.
 
 ## Features
 
@@ -17,3 +17,7 @@ Open the project with a local static server, such as the VS Code Live Server ext
 
 > [!WARNING]
 > Animechan's free tier currently allows about **100 requests per day per IP**.The app makes one API request on page load and another each time the random image clicked, so repeated use can exhaust the daily quota. If the limit is reached, quotes will not load until the quota resets.
+
+## Credits
+
+Quotes provided by [Animechan](https://animechan.io).
