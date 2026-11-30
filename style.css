@@ -4,8 +4,49 @@
     box-sizing: border-box;
 }
 
+@font-face {
+    font-family: "Bluu Next";
+    src: url(./assets/fonts/bluunext.woff);
+}
+
 html {
     font-size: 62.5%;
     overflow-x: hidden;
     scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Bluu Next";
+    font-size: 2.4rem;
+    line-height: 1.25;
+    background-color: #cfffaf;
+    background-image: linear-gradient(180deg, #fff, rgba(255, 255, 255, 0));
+    color: #333;
+    height: 100vh;
+}
+
+h1 {
+    font-size: 5.6rem;
+}
+
+h1,
+p {
+    width: 64rem;
+}
+
+section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+}
+
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    padding: 3rem;
 }
